@@ -10,7 +10,7 @@
   --bg:#FCF6F6; --field:#F4D6DC; --surface:#FFFFFF; --ink:#351B2A; --ink2:#7C5C6B; --on-field:#6B4556; --line:#F1E3E6;
   --primary:#8C2A52; --on-primary:#FFFFFF; --soft:#F9E6EA; --gold:#A9742C; --rail:#FFFFFF; --light:#FFF3D6;
   --ok:#2C7253; --ok-soft:#E1F1E9; --warn:#8F5A0C; --warn-soft:#FCEFD9; --bad:#AE2F2C; --bad-soft:#FCE4E2; --mute:#EFE7E9;
-  --in:#A8325C; --out:#C08429; --shade:rgba(53,27,42,.38); --glass:rgba(255,251,251,.86);
+  --in:#A8325C; --out:#C08429; --hero2:#EDBECB; --shade:rgba(53,27,42,.38); --lift:rgba(53,27,42,.3); --glass:#FFFAFBE6;
   --nail:#DB4F78; --hair:#8259A6; --skin:#EE9574; --brow:#3F8C88; --makeup:#C2924A; --other:#A58795;
   --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px); --r:1.25rem; color-scheme:light;
 }
@@ -18,7 +18,7 @@
   --bg:#1C0F17; --field:#3B1B2B; --surface:#2A1822; --ink:#FAECF0; --ink2:#C7A7B5; --on-field:#E3BFCC; --line:#41293500; --line:#402934;
   --primary:#F295B3; --on-primary:#3B0E22; --soft:#46232F; --soft:#452232; --gold:#E3B873; --rail:#6B3B51; --light:#FFE9B8;
   --ok:#86D3AE; --ok-soft:#1D3A2E; --warn:#F0C073; --warn-soft:#43301A; --bad:#FF9F98; --bad-soft:#4C2024; --mute:#38252F;
-  --in:#D95C88; --out:#C08A35; --shade:rgba(0,0,0,.6); --glass:rgba(34,19,28,.86);
+  --in:#D95C88; --out:#C08A35; --hero2:#512539; --shade:rgba(0,0,0,.6); --lift:rgba(0,0,0,.7); --glass:#2A1822E6;
   --nail:#EB6E92; --hair:#A683C9; --skin:#F2A487; --brow:#62AEA9; --makeup:#D6AB68; --other:#B79AA7; color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -40,7 +40,7 @@ h1,h2,h3,p{font-size:inherit;font-weight:inherit}
 .view{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
 .view.push{animation:push .3s cubic-bezier(.2,.8,.2,1)}.view.pop{animation:pop .24s ease-out}
 @keyframes push{from{transform:translateX(-28%);opacity:0}}@keyframes pop{from{transform:translateX(14%);opacity:.3}}
-.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(5.6rem + var(--sab))}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(6.4rem + var(--sab))}
 .bar{position:absolute;inset-inline:0;top:0;z-index:5;padding:var(--sat) .6rem 0;transition:background .2s}
 .bar.on{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 1px 0 var(--line)}
 .bar>div{height:3.1rem;display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:.4rem}
@@ -49,10 +49,10 @@ h1,h2,h3,p{font-size:inherit;font-weight:inherit}
 .ib{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;color:var(--primary)}.ib:active{background:var(--soft)}
 .ib.fill{background:var(--primary);color:var(--on-primary)}.ib .ic{font-size:1.05rem}
 .top{padding:calc(var(--sat) + 3.2rem) 1.15rem .4rem}.top h1{font-size:1.75rem;font-weight:700;line-height:1.35;letter-spacing:-.01em}.top.root{padding-top:calc(var(--sat) + 3rem)}
-.tabs{position:absolute;inset-inline:0;bottom:0;z-index:6;padding:.35rem .4rem calc(.25rem + var(--sab));background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 -1px 0 var(--line);display:grid;grid-template-columns:repeat(5,1fr)}
-.tabs button{display:grid;justify-items:center;gap:.05rem;padding:.3rem 0;font-size:.68rem;color:var(--ink2);min-height:3rem}
-.tabs .ic{font-size:1.15rem;width:3.1rem;height:1.75rem;border-radius:1rem;transition:background .2s}.tabs .ic svg{width:1.45rem;height:1.45rem}
-.tabs [aria-current=page]{color:var(--primary);font-weight:600}.tabs [aria-current=page] .ic{background:var(--soft)}
+.tabs{position:absolute;inset-inline:.8rem;bottom:max(.7rem,calc(var(--sab) - .5rem));z-index:6;padding:.35rem;border-radius:2.2rem;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 0 0 1px var(--line),0 .7rem 1.8rem -.5rem var(--lift);display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs button{display:grid;justify-items:center;gap:.1rem;padding:.3rem 0 .25rem;font-size:.67rem;color:var(--ink2);min-height:3.1rem;border-radius:1.8rem}
+.tabs .ic{width:2.9rem;height:1.85rem;border-radius:1.1rem;transition:background .25s,color .25s}.tabs .ic svg{width:1.4rem;height:1.4rem}
+.tabs [aria-current=page]{color:var(--primary);font-weight:600}.tabs [aria-current=page] .ic{background:var(--primary);color:var(--on-primary);animation:sit .38s cubic-bezier(.3,1.7,.5,1)}@keyframes sit{from{transform:scale(.72) translateY(.25rem)}}
 
 /* فهرست‌ها */
 .sec{margin:1.35rem 1rem 0}.sec>h2{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;font-size:1.02rem;font-weight:600;margin:0 .2rem .55rem}
@@ -66,7 +66,7 @@ button.row:active{background:var(--soft)}
 .row>.e{flex:none;text-align:end;font-size:.86rem;display:grid;justify-items:end;gap:.12rem}.row>.chev{display:grid;color:var(--ink2);opacity:.55;font-size:.8rem;margin-inline-start:-.3rem}
 .rowic{width:2.2rem;height:2.2rem;border-radius:.8rem;display:grid;place-items:center;background:var(--soft);color:var(--primary);flex:none}.rowic.bad{background:var(--bad-soft);color:var(--bad)}.rowic.warn{background:var(--warn-soft);color:var(--warn)}.rowic.ok{background:var(--ok-soft);color:var(--ok)}
 .pill{display:inline-flex;align-items:center;gap:.25rem;font-size:.7rem;font-weight:500;line-height:1.5;padding:.1rem .55rem;border-radius:1rem;background:var(--mute);color:var(--ink2);white-space:nowrap}
-.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.warn{background:var(--warn-soft);color:var(--warn)}.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.pri{background:var(--soft);color:var(--primary)}.pill.gold{background:var(--light);color:#7A5110}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.warn{background:var(--warn-soft);color:var(--warn)}.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.pri{background:var(--soft);color:var(--primary)}.pill.gold{background:var(--light);color:#7A5110}.pf .pill.gold{background:var(--light)}
 .av{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--primary);font-weight:600;font-size:.95rem;flex:none;position:relative}
 .av.lg{width:4.6rem;height:4.6rem;font-size:1.7rem;font-weight:500}.av.vip{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--gold)}
 /* ناخن لاک‌خورده: نشانهٔ رنگ هر دستهٔ خدمت */
@@ -114,7 +114,7 @@ button.row:active{background:var(--soft)}
 .cd .dots{display:flex;gap:.14rem;height:.3rem;margin-top:.05rem}.cd .dots i{width:.3rem;height:.3rem;border-radius:50%;background:var(--c)}.cd[aria-pressed=true] .dots i{background:currentColor}
 
 /* خانه: قوس نور */
-.hero{background:var(--field);padding:calc(var(--sat) + .7rem) 0 1.3rem;border-radius:0 0 2.4rem 2.4rem;position:relative;color:var(--ink)}
+.hero{background:linear-gradient(200deg,var(--hero2),var(--field) 62%);padding:calc(var(--sat) + .7rem) 0 1.3rem;border-radius:0 0 2.4rem 2.4rem;position:relative;color:var(--ink)}
 .hero .hi{display:flex;align-items:center;justify-content:space-between;padding:0 1.15rem}.hero .hi h1{font-size:1.32rem;font-weight:700;line-height:1.4}.hero .hi p{font-size:.82rem;color:var(--on-field)}
 .hero .ib{background:color-mix(in srgb,var(--surface) 60%,transparent)}
 .arc{position:relative;container-type:inline-size;margin:.35rem auto 0;max-width:26rem}.arc svg{display:block;width:100%;overflow:visible}.arc .pearl{cursor:pointer}
@@ -132,7 +132,7 @@ button.row:active{background:var(--soft)}
 .nowl{position:absolute;inset-inline:2.6rem 0;height:2px;background:var(--gold);z-index:2;pointer-events:none}.nowl::before{content:"";position:absolute;inset-inline-start:-.3rem;top:-.26rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 .25rem color-mix(in srgb,var(--gold) 25%,transparent)}
 
 /* سرِ پرونده و خلاصه */
-.pf{display:grid;justify-items:center;text-align:center;gap:.15rem;padding:calc(var(--sat) + 3.1rem) 1rem .2rem}.pf h1{font-size:1.4rem;font-weight:700;margin-top:.5rem}
+.pf{display:grid;justify-items:center;text-align:center;gap:.15rem;padding:calc(var(--sat) + 3.1rem) 1rem 1.25rem;background:linear-gradient(200deg,var(--hero2),var(--field) 62%);border-radius:0 0 2.2rem 2.2rem}.pf h1{font-size:1.4rem;font-weight:700;margin-top:.5rem}.pf .m2{color:var(--on-field)}.pf .av{background:var(--surface)}.pf .av.vip{box-shadow:0 0 0 2px var(--field),0 0 0 3.5px var(--gold)}.pf .rowic{background:var(--surface)}.pf .acts .q{background:var(--surface)}.pf .pill{background:var(--surface)}
 .acts{display:flex;justify-content:center;gap:1.3rem;margin-top:.9rem}.acts>*{display:grid;justify-items:center;gap:.3rem;font-size:.74rem;color:var(--ink);text-decoration:none}.acts .q{width:3rem;height:3rem;border-radius:50%;background:var(--soft);color:var(--primary);display:grid;place-items:center}
 .big{padding:.4rem 1.15rem 0}.big .v{font-size:2.35rem;font-weight:300;line-height:1.3;letter-spacing:-.02em;display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}.big .v small{font-size:.9rem;font-weight:400;color:var(--ink2);letter-spacing:0}
 .accs{display:flex;gap:.6rem;overflow-x:auto;padding:.8rem 1rem .1rem;scrollbar-width:none}.acc{flex:1 0 9.5rem;background:var(--surface);border-radius:var(--r);padding:.75rem .95rem;display:grid;gap:.1rem}.acc b{font-weight:600;font-size:1.02rem}
@@ -146,6 +146,22 @@ button.row:active{background:var(--soft)}
 
 /* چرخ ساعت */
 .whl{display:flex;direction:ltr;justify-content:center;gap:.6rem;position:relative;height:13rem;margin:0 2rem}.whl::before{content:"";position:absolute;inset-inline:0;top:5.2rem;height:2.6rem;border-radius:1rem;background:var(--soft)}.whl>div{overflow-y:scroll;scroll-snap-type:y mandatory;width:5rem;position:relative;scrollbar-width:none;padding:5.2rem 0;-webkit-mask:linear-gradient(transparent,#000 40%,#000 60%,transparent);mask:linear-gradient(transparent,#000 40%,#000 60%,transparent)}.whl>div::-webkit-scrollbar{display:none}.whl button{display:block;width:100%;height:2.6rem;text-align:center;font-size:1.35rem;scroll-snap-align:center}
+
+/* سربرگ بخش‌ها: همان گلبرگ خانه، با تکه‌ای از قوس و مروارید */
+.top.root{background:linear-gradient(200deg,var(--hero2),var(--field) 62%);border-radius:0 0 2.2rem 2.2rem;padding:calc(var(--sat) + 2.7rem) 1.25rem 1.35rem;position:relative;overflow:hidden;min-height:calc(var(--sat) + 8rem)}.top.root .m2{color:var(--on-field)}.top.root h1{position:relative}.top.root p{position:relative;max-width:62%}
+.orbit{position:absolute;left:0;bottom:0;width:9.6rem;height:auto;pointer-events:none}
+.bar:not(.on) .ib:not(.fill){background:color-mix(in srgb,var(--surface) 62%,transparent)}
+/* کارت موجودی */
+.purse{margin:1rem 1rem 0;border-radius:1.8rem;padding:1.15rem 1.25rem 1.2rem;background:linear-gradient(215deg,color-mix(in srgb,var(--primary) 80%,var(--hero2)),var(--primary) 58%);color:var(--on-primary);position:relative;overflow:hidden;box-shadow:0 .9rem 1.6rem -.9rem var(--primary)}.purse span{font-size:.82rem;opacity:.88}.purse .v{font-size:2.3rem;font-weight:300;line-height:1.35;letter-spacing:-.02em;position:relative}.purse .v small{font-size:.86rem;font-weight:400;margin-inline-start:.4rem;letter-spacing:0;opacity:.88}.purse .orbit{opacity:.38;width:6.4rem}
+/* کاشی‌های منو */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}.tile{background:var(--surface);border-radius:1.5rem;padding:.9rem .95rem .85rem;display:grid;gap:.12rem;align-content:start;text-align:start;position:relative;overflow:hidden;min-height:7.4rem;transition:transform .14s}.tile:active{transform:scale(.97)}
+.tile::after{content:"";position:absolute;left:-1.6rem;top:-1.6rem;width:5.6rem;height:5.6rem;border-radius:50%;background:color-mix(in srgb,var(--c) 11%,transparent)}
+.tint,.tile .q{background:color-mix(in srgb,var(--c) 19%,var(--surface));color:color-mix(in srgb,var(--c) 72%,var(--ink))}.tile .q{width:2.7rem;height:2.7rem;border-radius:50% 50% 46% 46%/58% 58% 40% 40%;display:grid;place-items:center;font-size:1.05rem;margin-bottom:.45rem}.tile b{font-weight:600;font-size:.94rem;line-height:1.45}.tile .x{font-size:.76rem;color:var(--ink2);line-height:1.5}.tile .x.warnc{color:var(--warn);font-weight:500}
+.quick .q.tint{background:color-mix(in srgb,var(--c) 17%,var(--surface));color:color-mix(in srgb,var(--c) 72%,var(--ink))}.quick button:first-child .q{box-shadow:0 .6rem 1.1rem -.5rem var(--primary)}.quick .q{transition:transform .14s}
+.pearl{animation:pearl .5s cubic-bezier(.3,1.6,.5,1) backwards;transform-box:fill-box;transform-origin:center}@keyframes pearl{from{transform:scale(0);opacity:0}}
+/* انتخاب رنگ */
+.pal{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin:.6rem 1rem 0}.pal button{border-radius:1.4rem;padding:.35rem .35rem .55rem;background:var(--surface);text-align:center;font-size:.82rem;display:grid;gap:.35rem;box-shadow:inset 0 0 0 1.5px var(--line)}.pal [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--primary);font-weight:600}.pal svg{width:100%;border-radius:1.15rem;display:block}
+.hue{-webkit-appearance:none;appearance:none;width:100%;height:1.7rem;border-radius:1rem;outline-offset:3px;touch-action:none}.hue::-webkit-slider-thumb{-webkit-appearance:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--primary);border:.28rem solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}.hue::-moz-range-thumb{width:1.7rem;height:1.7rem;border-radius:50%;background:var(--primary);border:.28rem solid #fff}
 
 /* قفل و خوش‌آمد */
 .gate{position:absolute;inset:0;z-index:50;background:var(--field);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:calc(var(--sat) + 1rem) 1.6rem calc(1.4rem + var(--sab));text-align:center;overflow:auto}
@@ -3078,6 +3094,8 @@ button.row:active{background:var(--soft)}
         closedDays: [6],
         currency: "toman",
         theme: "auto",
+        accent: "petal",
+        hue: 330,
         scale: 1,
         basis: "after",
         pin: null,
@@ -4006,6 +4024,55 @@ button.row:active{background:var(--soft)}
     await replace(e3);
   }
 
+  // src/lib/themes.js
+  var THEMES = [
+    { id: "petal", name: "گلبرگ", h: 2, k: 1 },
+    { id: "lilac", name: "یاس", h: 308, k: 1 },
+    { id: "iris", name: "زنبق", h: 272, k: 1 },
+    { id: "sea", name: "فیروزه", h: 212, k: 0.85 },
+    { id: "mint", name: "پونه", h: 164, k: 0.75 },
+    { id: "mocha", name: "کارامل", h: 48, k: 0.7 }
+  ];
+  var lin2 = (x3) => x3 <= 31308e-7 ? 12.92 * x3 : 1.055 * x3 ** (1 / 2.4) - 0.055;
+  function rgb(L2, C3, H2) {
+    const a4 = C3 * Math.cos(H2 * Math.PI / 180), b = C3 * Math.sin(H2 * Math.PI / 180), l3 = (L2 + 0.3963377774 * a4 + 0.2158037573 * b) ** 3, m3 = (L2 - 0.1055613458 * a4 - 0.0638541728 * b) ** 3, s4 = (L2 - 0.0894841775 * a4 - 1.291485548 * b) ** 3;
+    return [4.0767416621 * l3 - 3.3077115913 * m3 + 0.2309699292 * s4, -1.2684380046 * l3 + 2.6097574011 * m3 - 0.3413193965 * s4, -0.0041960863 * l3 - 0.7034186147 * m3 + 1.707614701 * s4];
+  }
+  function hex2(L2, C3, H2) {
+    let c3 = C3, v3 = rgb(L2, c3, H2);
+    while (c3 > 1e-3 && v3.some((x3) => x3 < -5e-4 || x3 > 1.0005)) {
+      c3 -= 4e-3;
+      v3 = rgb(L2, c3, H2);
+    }
+    return "#" + v3.map((x3) => Math.round(lin2(Math.min(1, Math.max(0, x3))) * 255).toString(16).padStart(2, "0")).join("");
+  }
+  var lum = (h3) => {
+    const [r3, g3, b] = [1, 3, 5].map((i3) => {
+      const x3 = parseInt(h3.slice(i3, i3 + 2), 16) / 255;
+      return x3 <= 0.04045 ? x3 / 12.92 : ((x3 + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r3 + 0.7152 * g3 + 0.0722 * b;
+  };
+  var contrast = (a4, b) => {
+    const [x3, y3] = [lum(a4), lum(b)].sort((p3, q2) => q2 - p3);
+    return (x3 + 0.05) / (y3 + 0.05);
+  };
+  var fit = (L2, C3, H2, on, min, step) => {
+    let v3 = hex2(L2, C3, H2);
+    while (on.some((b) => contrast(v3, b) < min) && L2 > 0.1 && L2 < 0.98) v3 = hex2(L2 += step, C3, H2);
+    return v3;
+  };
+  function tokens({ h: h3, k: k2 = 1 }, dark) {
+    const c3 = (x3) => x3 * k2;
+    if (dark) {
+      const bg2 = hex2(0.19, c3(0.024), h3), surface = hex2(0.245, c3(0.032), h3), field2 = hex2(0.3, c3(0.06), h3), soft2 = hex2(0.34, c3(0.06), h3), P4 = fit(0.79, c3(0.12), h3, [soft2, field2], 4.6, 0.01);
+      return { bg: bg2, surface, field: field2, soft: soft2, primary: P4, "on-primary": hex2(0.23, c3(0.07), h3), ink: hex2(0.955, c3(0.014), h3), ink2: fit(0.77, c3(0.035), h3, [surface, soft2], 4.6, 0.01), "on-field": hex2(0.85, c3(0.04), h3), line: hex2(0.33, c3(0.035), h3), mute: hex2(0.31, c3(0.028), h3), rail: hex2(0.46, c3(0.08), h3), glass: hex2(0.24, c3(0.032), h3) + "e6", in: hex2(0.66, c3(0.15), h3), hero2: hex2(0.37, c3(0.085), h3) };
+    }
+    const bg = hex2(0.976, c3(8e-3), h3), field = hex2(0.905, c3(0.042), h3), soft = hex2(0.945, c3(0.022), h3), hero2 = hex2(0.855, c3(0.066), h3), P3 = fit(0.45, c3(0.135), h3, ["#ffffff", soft, field], 5, -0.01);
+    return { bg, surface: "#ffffff", field, soft, primary: P3, "on-primary": "#ffffff", ink: hex2(0.27, c3(0.045), h3), ink2: fit(0.52, c3(0.045), h3, [bg, soft], 4.8, -0.01), "on-field": fit(0.44, c3(0.06), h3, [field, hero2], 4.8, -0.01), line: hex2(0.93, c3(0.016), h3), mute: hex2(0.94, c3(0.012), h3), rail: "#ffffff", glass: hex2(0.985, c3(6e-3), h3) + "e6", in: hex2(0.52, c3(0.16), h3), hero2 };
+  }
+  var themeOf = (s4) => s4.accent === "custom" ? { id: "custom", name: "رنگ خودم", h: s4.hue ?? 2, k: 1 } : THEMES.find((t3) => t3.id === s4.accent) ?? THEMES[0];
+
   // src/lib/seed.js
   var T2 = 10;
   function seed() {
@@ -4451,6 +4518,16 @@ button.row:active{background:var(--soft)}
       return false;
     }
   };
+  var Orbit = ({ on }) => /* @__PURE__ */ a3("svg", { class: "orbit", viewBox: "0 0 160 120", "aria-hidden": "true", children: [
+    [52, 80, 108].map((r3, i3) => /* @__PURE__ */ a3("circle", { cx: "22", cy: "132", r: r3, fill: "none", stroke: on ? "currentColor" : "var(--rail)", "stroke-width": "2", opacity: 0.9 - i3 * 0.25 })),
+    [[52, 62, "nail", 7], [80, 38, "makeup", 6], [80, 74, "hair", 5], [108, 26, "skin", 5]].map(([r3, a4, c3, s4]) => {
+      const x3 = 22 + r3 * Math.cos(a4 * Math.PI / 180), y3 = 132 - r3 * Math.sin(a4 * Math.PI / 180);
+      return /* @__PURE__ */ a3("g", { style: catColor(c3), children: [
+        /* @__PURE__ */ a3("circle", { cx: x3, cy: y3, r: s4, fill: "var(--c)" }),
+        /* @__PURE__ */ a3("ellipse", { cx: x3 + s4 * 0.3, cy: y3 - s4 * 0.38, rx: s4 * 0.3, ry: s4 * 0.2, fill: "#fff", opacity: ".8" })
+      ] });
+    })
+  ] });
   function Screen({ title, sub, back, end, root: root2, head, children, barTitle }) {
     const [on, set] = s2(false);
     return /* @__PURE__ */ a3($, { children: [
@@ -4461,6 +4538,7 @@ button.row:active{background:var(--soft)}
       ] }) }),
       /* @__PURE__ */ a3("div", { class: "scroll", onScroll: (e3) => set(e3.currentTarget.scrollTop > 34), children: [
         head ?? /* @__PURE__ */ a3("div", { class: "top" + (root2 ? " root" : ""), children: [
+          root2 && /* @__PURE__ */ a3(Orbit, {}),
           /* @__PURE__ */ a3("h1", { children: title }),
           sub && /* @__PURE__ */ a3("p", { class: "s m2", children: sub })
         ] }),
@@ -5498,13 +5576,14 @@ ${x3}
       /* @__PURE__ */ a3("button", { class: "ib", "aria-label": "گزارش‌ها", onClick: () => go("reports"), children: /* @__PURE__ */ a3(Icon, { n: "chart-column" }) }),
       /* @__PURE__ */ a3(Add, { label: "دریافت یا پرداخت تازه", on: () => open(TxForm, {}) })
     ] }), children: [
-      /* @__PURE__ */ a3("div", { class: "big", children: /* @__PURE__ */ a3("div", { class: "v", children: [
-        num(tot),
-        /* @__PURE__ */ a3("small", { children: [
-          unit(),
-          " موجودی"
+      /* @__PURE__ */ a3("div", { class: "purse", children: [
+        /* @__PURE__ */ a3(Orbit, { on: true }),
+        /* @__PURE__ */ a3("span", { children: "موجودی همهٔ حساب‌ها" }),
+        /* @__PURE__ */ a3("div", { class: "v", children: [
+          num(tot),
+          /* @__PURE__ */ a3("small", { children: unit() })
         ] })
-      ] }) }),
+      ] }),
       /* @__PURE__ */ a3("div", { class: "accs", children: [
         S2.accounts.filter((x3) => !x3.archived).map((x3) => /* @__PURE__ */ a3("button", { class: "acc", onClick: () => open(AccountForm, { id: x3.id }), children: [
           /* @__PURE__ */ a3("span", { class: "xs m2", children: x3.name }),
@@ -5876,11 +5955,11 @@ ${x3}
       n2 > o4 && /* @__PURE__ */ a3("path", { d: line(o4, Math.min(n2, c3)), fill: "none", stroke: "var(--gold)", "stroke-width": "3", "stroke-linecap": "round" }),
       day && /* @__PURE__ */ a3("g", { class: "nowdot", children: /* @__PURE__ */ a3("circle", { cx: now[0], cy: now[1], r: "26", fill: "url(#glow)" }) }),
       day && /* @__PURE__ */ a3("circle", { cx: now[0], cy: now[1], r: "4", fill: "var(--gold)" }),
-      list.map((a4) => {
+      list.map((a4, ix) => {
         const m3 = t2m(a4.start), lane = [0, 1, 2].find((k2) => !(last[k2] > m3 - (c3 - o4) * 0.056)) ?? 0;
         last[lane] = m3;
         const [x3, y3] = P3(m3, R - lane * 21), on = sel?.id === a4.id, v3 = by(S2.services, a4.serviceId), r3 = on ? 10.5 : 8;
-        return /* @__PURE__ */ a3("g", { class: "pearl", role: "button", tabIndex: 0, "aria-label": `${fmtTime(a4.start)}، ${by(S2.customers, a4.customerId).name}، ${v3.name}`, style: catColor(v3.cat), onClick: () => setSel(a4.id), onKeyDown: (e3) => e3.key === "Enter" && setSel(a4.id), children: [
+        return /* @__PURE__ */ a3("g", { class: "pearl", role: "button", tabIndex: 0, "aria-label": `${fmtTime(a4.start)}، ${by(S2.customers, a4.customerId).name}، ${v3.name}`, style: { ...catColor(v3.cat), animationDelay: 120 + ix * 55 + "ms" }, onClick: () => setSel(a4.id), onKeyDown: (e3) => e3.key === "Enter" && setSel(a4.id), children: [
           /* @__PURE__ */ a3("circle", { cx: x3, cy: y3, r: "15", fill: "transparent" }),
           on && /* @__PURE__ */ a3("circle", { cx: x3, cy: y3, r: "14.5", fill: "none", stroke: "var(--c)", "stroke-width": "1.5" }),
           /* @__PURE__ */ a3("circle", { cx: x3, cy: y3, r: r3, fill: "var(--c)", opacity: a4.status === "done" ? 0.5 : 1 }),
@@ -5930,8 +6009,8 @@ ${x3}
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ a3("div", { class: "quick", children: [["calendar-plus", "نوبت تازه", () => open(ApptForm, {})], ["banknote", "تراکنش", () => open(TxForm, {})], ["user-plus", "مشتری تازه", () => open(CustomerForm, {})], ["send", "پیام‌ها", () => go("messages")]].map(([i3, l3, f5]) => /* @__PURE__ */ a3("button", { onClick: f5, children: [
-        /* @__PURE__ */ a3("span", { class: "q", children: /* @__PURE__ */ a3(Icon, { n: i3 }) }),
+      /* @__PURE__ */ a3("div", { class: "quick", children: [["calendar-plus", "نوبت تازه", () => open(ApptForm, {})], ["banknote", "تراکنش", () => open(TxForm, {})], ["user-plus", "مشتری تازه", () => open(CustomerForm, {})], ["send", "پیام‌ها", () => go("messages")]].map(([i3, l3, f5], n3) => /* @__PURE__ */ a3("button", { onClick: f5, children: [
+        /* @__PURE__ */ a3("span", { class: "q" + (n3 ? " tint" : ""), style: catColor(["", "makeup", "hair", "brow"][n3]), children: /* @__PURE__ */ a3(Icon, { n: i3 }) }),
         l3
       ] })) }),
       /* @__PURE__ */ a3("div", { class: "figs", style: "margin-top:1.5rem", children: [
@@ -6456,32 +6535,57 @@ ${x3}
 
   // src/screens/more.jsx
   function More() {
-    const t3 = today(), q2 = queue(S2, money).length, late = S2.units.filter((u4) => unitStatus(S2, u4) === "late").length, low = lowItems(S2).length, owe = S2.staff.filter((x3) => !x3.owner).reduce((n3, x3) => n3 + staffOwed(S2, x3.id), 0), n2 = (x3, s4) => x3 ? /* @__PURE__ */ a3("span", { class: "pill warn", children: [
-      fa(x3),
-      " ",
-      s4
-    ] }) : null;
-    return /* @__PURE__ */ a3(Screen, { root: true, title: "بیشتر", sub: S2.settings.salon, children: [
-      /* @__PURE__ */ a3(Sec, { title: "کسب‌وکار", children: [
-        /* @__PURE__ */ a3(Row, { icon: "percent", t: "همکاران و پورسانت", e: owe ? /* @__PURE__ */ a3("span", { class: "s m2", children: short(owe) }) : null, on: () => go("staff") }),
-        /* @__PURE__ */ a3(Row, { icon: "armchair", t: "اجارهٔ میز", e: n2(late, "معوق"), on: () => go("rentals") }),
-        /* @__PURE__ */ a3(Row, { icon: "graduation-cap", t: "آموزش و هنرجویان", on: () => go("education") }),
-        /* @__PURE__ */ a3(Row, { icon: "chart-column", t: "گزارش‌ها", on: () => go("reports") })
-      ] }),
-      /* @__PURE__ */ a3(Sec, { title: "سالن", children: [
-        /* @__PURE__ */ a3(Row, { icon: "scissors", t: "خدمت‌ها و تعرفه", e: /* @__PURE__ */ a3("span", { class: "s m2", children: fa(S2.services.filter((x3) => x3.active).length) }), on: () => go("services") }),
-        /* @__PURE__ */ a3(Row, { icon: "package", t: "انبار", e: n2(low, "کمبود"), on: () => go("inventory") })
-      ] }),
-      /* @__PURE__ */ a3(Sec, { title: "مشتری‌ها", children: [
-        /* @__PURE__ */ a3(Row, { icon: "send", t: "پیام‌ها و یادآوری", e: n2(q2, "آماده"), on: () => go("messages") }),
-        /* @__PURE__ */ a3(Row, { icon: "sparkles", t: "باشگاه مشتریان", on: () => go("loyalty") }),
-        /* @__PURE__ */ a3(Row, { icon: "images", t: "گالری تصاویر", on: () => go("gallery") })
-      ] }),
+    const t3 = today(), q2 = queue(S2, money).length, late = S2.units.filter((u4) => unitStatus(S2, u4) === "late").length, low = lowItems(S2).length, owe = S2.staff.filter((x3) => !x3.owner).reduce((n2, x3) => n2 + staffOwed(S2, x3.id), 0);
+    const act = S2.services.filter((x3) => x3.active).length, k2 = S2.courses.filter((c3) => c3.sessions.some((x3) => x3.date >= t3)).length;
+    const G2 = [
+      ["کسب‌وکار", [["staff", "percent", "همکاران و پورسانت", owe ? `${short(owe)} قابل تسویه` : "همه تسویه‌اند", "nail"], ["rentals", "armchair", "اجارهٔ میز", late ? `${fa(late)} میز معوق` : S2.units.length ? `${fa(S2.units.length)} میز و فضا` : "میزی ثبت نشده", "makeup", late], ["education", "graduation-cap", "آموزش", k2 ? `${fa(k2)} دورهٔ جاری` : "دوره و هنرجو", "hair"], ["reports", "chart-column", "گزارش‌ها", "سود، درآمد و هزینه", "brow"]]],
+      ["سالن و مشتری", [["services", "scissors", "خدمت‌ها و تعرفه", act ? `${fa(act)} خدمت فعال` : "خدمتی ثبت نشده", "skin"], ["inventory", "package", "انبار", low ? `${fa(low)} کالا رو به اتمام` : "مواد مصرفی", "brow", low], ["messages", "send", "پیام‌ها", q2 ? `${fa(q2)} پیام آماده` : "یادآوری و تبریک", "nail", q2], ["loyalty", "gift", "باشگاه مشتریان", "امتیاز و پاداش", "makeup"], ["gallery", "images", "گالری تصاویر", S2.photos.length ? `${fa(S2.photos.length)} تصویر` : "قبل و بعد", "hair"], ["audit", "history", "ردپای تغییرات", "چه چیزی کی عوض شد", "other"]]]
+    ];
+    return /* @__PURE__ */ a3(Screen, { root: true, title: S2.settings.salon || "بیشتر", barTitle: "بیشتر", sub: S2.settings.owner && `مدیریت ${S2.settings.owner}`, end: /* @__PURE__ */ a3("button", { class: "ib", "aria-label": "رنگ برنامه", onClick: () => open(ThemeSheet, {}), children: /* @__PURE__ */ a3(Icon, { n: "palette" }) }), children: [
+      G2.map(([h3, l3]) => /* @__PURE__ */ a3(Sec, { title: h3, plain: true, children: /* @__PURE__ */ a3("div", { class: "tiles", children: l3.map(([to, i3, n2, x3, c3, w2]) => /* @__PURE__ */ a3("button", { class: "tile", style: catColor(c3), onClick: () => go(to), children: [
+        /* @__PURE__ */ a3("span", { class: "q", children: /* @__PURE__ */ a3(Icon, { n: i3 }) }),
+        /* @__PURE__ */ a3("b", { children: n2 }),
+        /* @__PURE__ */ a3("span", { class: "x" + (w2 ? " warnc" : ""), children: x3 })
+      ] })) }) })),
       /* @__PURE__ */ a3(Sec, { children: [
-        /* @__PURE__ */ a3(Row, { icon: "settings", t: "تنظیمات", on: () => go("settings") }),
+        /* @__PURE__ */ a3(Row, { icon: "palette", t: "رنگ برنامه", e: /* @__PURE__ */ a3(ThemeDot, {}), on: () => open(ThemeSheet, {}) }),
         /* @__PURE__ */ a3(Row, { icon: "cloud-upload", t: "پشتیبان‌گیری", on: () => open(BackupSheet, {}) }),
-        /* @__PURE__ */ a3(Row, { icon: "history", t: "ردپای تغییرات", s: "مبلغ، درصد، قرارداد و وضعیت نوبت", on: () => go("audit") })
+        /* @__PURE__ */ a3(Row, { icon: "settings", t: "تنظیمات", on: () => go("settings") })
       ] })
+    ] });
+  }
+  var ThemeDot = () => /* @__PURE__ */ a3("span", { class: "s m2", style: "display:inline-flex;align-items:center;gap:.4rem", children: [
+    themeOf(S2.settings).name,
+    /* @__PURE__ */ a3("i", { style: "width:1.1rem;height:1.1rem;border-radius:50%;background:var(--primary)" })
+  ] });
+  var isDark = () => document.documentElement.dataset.theme === "dark";
+  function Mini({ t: t3 }) {
+    const c3 = tokens(t3, isDark()), P3 = (a4) => [50 + 32 * Math.cos(a4 * Math.PI), 50 - 32 * Math.sin(a4 * Math.PI)];
+    return /* @__PURE__ */ a3("svg", { viewBox: "0 0 100 74", "aria-hidden": "true", children: [
+      /* @__PURE__ */ a3("rect", { width: "100", height: "74", fill: c3.bg }),
+      /* @__PURE__ */ a3("path", { d: "M0 0H100V48Q100 58 88 58H12Q0 58 0 48Z", fill: c3.field }),
+      /* @__PURE__ */ a3("path", { d: "M82 50A32 32 0 0 0 18 50", fill: "none", stroke: c3.rail, "stroke-width": "2.5", "stroke-linecap": "round" }),
+      [0.12, 0.38, 0.64, 0.88].map((a4, i3) => {
+        const [x3, y3] = P3(a4);
+        return /* @__PURE__ */ a3("circle", { cx: x3, cy: y3, r: i3 === 1 ? 6 : 4, fill: i3 === 1 ? c3.primary : c3.hero2, stroke: c3.primary, "stroke-width": i3 === 1 ? 0 : 1.2 });
+      }),
+      /* @__PURE__ */ a3("rect", { x: "30", y: "62", width: "40", height: "7", rx: "3.5", fill: c3.primary })
+    ] });
+  }
+  function ThemeSheet({ close }) {
+    const s4 = S2.settings, set = (o4) => update((x3) => {
+      Object.assign(x3.settings, o4);
+    }), cur2 = themeOf(s4), hue = s4.hue ?? 330, stops = Array.from({ length: 13 }, (_3, i3) => hex2(0.68, 0.15, i3 * 30)).join(",");
+    return /* @__PURE__ */ a3(Sheet, { title: "رنگ برنامه", close, primary: { t: "همین خوب است", on: close }, children: [
+      /* @__PURE__ */ a3("div", { class: "pal", children: THEMES.map((t3) => /* @__PURE__ */ a3("button", { "aria-pressed": cur2.id === t3.id, onClick: () => {
+        tick();
+        set({ accent: t3.id });
+      }, children: [
+        /* @__PURE__ */ a3(Mini, { t: t3 }),
+        t3.name
+      ] })) }),
+      /* @__PURE__ */ a3(Sec, { title: "رنگ دلخواه", foot: "هر رنگی انتخاب کنید، نوشته‌ها خوانا می‌مانند.", children: /* @__PURE__ */ a3("div", { style: "padding:1.1rem 1rem", children: /* @__PURE__ */ a3("input", { class: "hue", type: "range", min: "0", max: "359", value: hue, "aria-label": "رنگ دلخواه", style: `background:linear-gradient(to left,${stops})`, onInput: (e3) => set({ accent: "custom", hue: +e3.currentTarget.value }) }) }) }),
+      /* @__PURE__ */ a3(Sec, { title: "روشن یا تیره", plain: true, children: /* @__PURE__ */ a3("div", { style: "margin:0 -1rem", children: /* @__PURE__ */ a3(Seg, { label: "حالت نمایش", v: s4.theme, on: (theme) => set({ theme }), o: [["auto", "خودکار"], ["light", "روشن"], ["dark", "تیره"]] }) }) })
     ] });
   }
   function Loyalty() {
@@ -6652,6 +6756,7 @@ ${x3}
         /* @__PURE__ */ a3(Row, { icon: "scissors", t: "خدمت‌ها و تعرفه", on: () => go("services") })
       ] }),
       /* @__PURE__ */ a3(Sec, { title: "ظاهر", children: [
+        /* @__PURE__ */ a3(Row, { icon: "palette", t: "رنگ برنامه", e: /* @__PURE__ */ a3(ThemeDot, {}), on: () => open(ThemeSheet, {}) }),
         /* @__PURE__ */ a3("div", { style: "padding-bottom:.7rem", children: /* @__PURE__ */ a3(Seg, { label: "حالت نمایش", v: s4.theme, on: (theme) => set({ theme }), o: [["auto", "خودکار"], ["light", "روشن"], ["dark", "تیره"]] }) }),
         /* @__PURE__ */ a3(Row, { t: "اندازهٔ نوشته", e: /* @__PURE__ */ a3(Stepper, { label: "اندازه", v: Math.round(s4.scale * 100), step: 5, min: 90, fmt: (x3) => fa(x3) + "٪", on: (v3) => set({ scale: Math.min(130, v3) / 100 }) }) })
       ] }),
@@ -6985,10 +7090,30 @@ ${x3}
   var root = document.documentElement;
   var hostTheme = root.dataset.theme;
   var mq = matchMedia("(prefers-color-scheme: dark)");
+  var KEYS = Object.keys(tokens({ h: 0 }, false));
+  var paint = (v3) => KEYS.forEach((k2) => v3 ? root.style.setProperty("--" + k2, v3[k2]) : root.style.removeProperty("--" + k2));
+  try {
+    const l3 = JSON.parse(localStorage.getItem("afra-look"));
+    if (l3) {
+      root.dataset.theme = l3.d;
+      if (l3.v) paint(l3.v);
+    }
+  } catch {
+  }
   function look() {
     const s4 = S2.settings, dark = s4.theme === "dark" || s4.theme === "auto" && (hostTheme ? hostTheme === "dark" : mq.matches);
     root.dataset.theme = dark ? "dark" : "light";
     setBar(dark);
+    const th = themeOf(s4), v3 = th.id === "petal" ? null : tokens(th, dark), sig = JSON.stringify({ d: root.dataset.theme, v: v3 });
+    if (sig !== look.sig) {
+      look.sig = sig;
+      paint(v3);
+      try {
+        localStorage.setItem("afra-look", sig);
+      } catch {
+      }
+      document.querySelector("meta[name=theme-color]")?.setAttribute("content", v3 ? v3.field : dark ? "#3B1B2B" : "#F4D6DC");
+    }
     let base = 17;
     if (matchMedia("(pointer: coarse)").matches && CSS.supports("font", "-apple-system-body")) {
       const p3 = document.createElement("i");
